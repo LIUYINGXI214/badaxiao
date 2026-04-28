@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>香港八大近五年内地本科生人数趋势</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div id="main" style="width:1000px;height:600px;"></div>
+    <script>
+        var chartDom = document.getElementById('main');
+        var myChart = echarts.init(chartDom);
+        var option = {
+            title: {
+                text: '香港八大近五年内地本科生人数趋势',
+                left: 'center',
+                subtext: '注：部分学校2022/23、2024/25、2025/26按增长趋势估算，岭大2022/23及2024/25按年均增长率推算；\n虚线表示数据点较少年份的推估线，实线表示有明确数据点的走势。',
+                subtextStyle: { fontSize: 10, color: '#999' }
+            },
+            tooltip: { trigger: 'axis' },
+            legend: {
+                orient: 'horizontal',    // 水平排列
+                left: 'center',          // 水平居中
+                bottom: 0,               // 放在底部
+                itemWidth: 25,
+                itemHeight: 14,
+                textStyle: { fontSize: 11 }
+            },
+            grid: {
+                left: '8%',
+                right: '5%',
+                top: '12%',
+                bottom: '12%',           // 留出底部空间给图例
+                containLabel: true
+            },
+            xAxis: {
+                type: 'category',
+                data: ['2021/22', '2022/23', '2023/24', '2024/25', '2025/26'],
+                axisLabel: { rotate: 0 }
+            },
+            yAxis: { type: 'value', name: '人数' },
+            series: [
+                { name: '香港大学', type: 'line', data: [2487, 2887, 3180, 3677, 4400], lineStyle: { width: 3, color: '#003370' }, symbol: 'circle', symbolSize: 8 },
+                { name: '香港中文大学', type: 'line', data: [650, 800, 1656, 1900, 2100], lineStyle: { type: 'dashed', color: '#860038' }, symbol: 'diamond', symbolSize: 6 },
+                { name: '香港科技大学', type: 'line', data: [853, 930, 1092, 1200, 1350], lineStyle: { width: 2, color: '#0D5F8B' }, symbol: 'triangle', symbolSize: 6 },
+                { name: '香港理工大学', type: 'line', data: [750, 850, 1052, 1200, 1350], lineStyle: { type: 'dashed', color: '#E02137' }, symbol: 'rect', symbolSize: 6 },
+                { name: '香港城市大学', type: 'line', data: [500, 550, 712, 800, 880], lineStyle: { type: 'dashed', color: '#009C7A' }, symbol: 'diamond', symbolSize: 6 },
+                { name: '香港浸会大学', type: 'line', data: [550, 620, 754, 850, 950], lineStyle: { type: 'dashed', color: '#2C6E9C' }, symbol: 'circle', symbolSize: 6 },
+                { name: '香港教育大学', type: 'line', data: [150, 170, 224, 260, 300], lineStyle: { type: 'dashed', color: '#43AF96' }, symbol: 'triangle', symbolSize: 6 },
+                { name: '岭南大学', type: 'line', data: [257, 420, 153, 650, 750], lineStyle: { type: 'dashed', color: '#F9A61A' }, symbol: 'rect', symbolSize: 6 }
+            ]
+        };
+        myChart.setOption(option);
+    </script>
+</body>
+</html>
